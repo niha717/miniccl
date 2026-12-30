@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="447" viewBox="0 0 860 447" role="img" aria-labelledby="title">
+<title id="title">Single-GPU CUDA replay latency by dispatch method</title>
+<style>text{font-family:Arial,sans-serif;fill:#142c45;font-size:15px}.big{font-size:23px;font-weight:700}.dim{fill:#50677f;font-size:14px}.gain{fill:#006952;font-weight:bold}</style>
+<rect width="860" height="447" fill="#f5f8fc" rx="12"/>
+<text x="26" y="39" class="big" text-anchor="start">CUDA Graph replay   /   single GPU</text>
+<text x="26" y="68" class="dim" text-anchor="start">NVIDIA GeForce RTX 4060 Laptop GPU   ·   4 logical ranks   ·   3 runs × 100 samples   ·   median of run P50s</text>
+<text x="26" y="109" class="dim" text-anchor="start">FP32 / rank</text>
+<text x="175" y="109" class="dim" text-anchor="start">Round-wise time relative to rank-wise</text>
+<text x="638" y="109" class="dim" text-anchor="end">P50 (µs)</text>
+<text x="822" y="109" class="dim" text-anchor="end">Reduction</text>
+<text x="26" y="147" class="" text-anchor="start">1,024</text>
+<rect x="175" y="134" width="298.0" height="15" rx="4" fill="#d2deeb"/>
+<rect x="175" y="134" width="95.8" height="15" rx="4" fill="#087e76"/>
+<text x="684" y="147" class="" text-anchor="end">28.67 → 9.22</text>
+<text x="822" y="147" class="gain" text-anchor="end">67.9%</text>
+<text x="26" y="201" class="" text-anchor="start">16,384</text>
+<rect x="175" y="188" width="298.0" height="15" rx="4" fill="#d2deeb"/>
+<rect x="175" y="188" width="125.9" height="15" rx="4" fill="#087e76"/>
+<text x="684" y="201" class="" text-anchor="end">28.67 → 12.11</text>
+<text x="822" y="201" class="gain" text-anchor="end">57.8%</text>
+<text x="26" y="255" class="" text-anchor="start">262,144</text>
+<rect x="175" y="242" width="298.0" height="15" rx="4" fill="#d2deeb"/>
+<rect x="175" y="242" width="184.5" height="15" rx="4" fill="#087e76"/>
+<text x="684" y="255" class="" text-anchor="end">43.01 → 26.62</text>
+<text x="822" y="255" class="gain" text-anchor="end">38.1%</text>
+<text x="26" y="309" class="" text-anchor="start">1,186,816</text>
+<rect x="175" y="296" width="298.0" height="15" rx="4" fill="#d2deeb"/>
+<rect x="175" y="296" width="255.8" height="15" rx="4" fill="#087e76"/>
+<text x="684" y="309" class="" text-anchor="end">115.71 → 99.33</text>
+<text x="822" y="309" class="gain" text-anchor="end">14.2%</text>
+<text x="26" y="363" class="" text-anchor="start">4,194,304</text>
+<rect x="175" y="350" width="298.0" height="15" rx="4" fill="#d2deeb"/>
+<rect x="175" y="350" width="286.1" height="15" rx="4" fill="#087e76"/>
+<text x="684" y="363" class="" text-anchor="end">926.72 → 889.86</text>
+<text x="822" y="363" class="gain" text-anchor="end">4.0%</text>
+<text x="26" y="425" class="dim" text-anchor="start">Independent scale per row. Timings exclude input reset, graph capture and model compute.</text>
+</svg>

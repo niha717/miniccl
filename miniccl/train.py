@@ -34,16 +34,22 @@ def make_model() -> nn.Module:
 
 
 def average_hook(state, bucket):
-    ring, mode, sizes = state
+    ring, mode, sizes, side_stream = state
     grad = bucket.buffer()
     sizes.append(grad.numel() * grad.element_size())
     # A custom DDP hook is responsible for averaging equal-size local batches.
-    ring.sum_(grad.detach().div_(ring.world), mode)
-    # Publishing a ready Future before completion would allow early consumption.
-    # This deliberately blocking hook measures correctness before overlap.
-    torch.cuda.current_stream().synchronize()
-    future = torch.futures.Future()
-    future.set_result(grad)
+    producer = torch.cuda.current_stream(grad.device)
+    if side_stream is not None:
+        side_stream.wait_stream(producer)
+        grad.record_stream(side_stream)
+    with torch.cuda.stream(side_stream if side_stream is not None else producer):
+        ring.sum_(grad.detach().div_(ring.world), mode)
+        if side_stream is None:
+            producer.synchronize()
+        # Set the result with the stream that waits on the transport current.
+        # DDP's wait on a CUDA-aware Future orders subsequent gradient reads.
+        future = torch.futures.Future(devices=[grad.device])
+        future.set_result(grad)
     return future
 
 
@@ -74,7 +80,8 @@ def run(ring, group, args, mode, batch, reference):
                 process_group=group, bucket_cap_mb=args.bucket_mb)
     sizes = []
     if mode != "stock":
-        model.register_comm_hook((ring, mode, sizes), average_hook)
+        side_stream = torch.cuda.Stream(device=ring.device) if args.async_hook else None
+        model.register_comm_hook((ring, mode, sizes, side_stream), average_hook)
     optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
     tokens, targets = batch
 
@@ -123,6 +130,8 @@ def main():
     cli.add_argument("--batch", type=positive, default=8, help="examples per rank")
     cli.add_argument("--seq", type=positive, default=128)
     cli.add_argument("--bucket-mb", type=float, default=1.0)
+    cli.add_argument("--async-hook", action="store_true",
+                     help="schedule custom reductions on a separate CUDA stream")
     args = cli.parse_args()
     if args.seq > 2048 or not math.isfinite(args.bucket_mb) or args.bucket_mb <= 0:
         cli.error("require seq <= 2048 and a finite positive bucket-mb")
@@ -138,7 +147,8 @@ def main():
         report(args, rows, clock="max rank per step, synchronized wall time",
                check="step 2 vs stock DDP, rtol=1e-4, atol=1e-6",
                workload="fixed synthetic token classification batch per rank, FP32 SGD",
-               custom_hook="synchronous caller stream")
+               custom_hook="CUDA-aware Future on side stream" if args.async_hook
+               else "synchronous caller stream")
 
 
 if __name__ == "__main__":

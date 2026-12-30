@@ -11,6 +11,7 @@ jobs:
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel
       - run: ctest --test-dir build --output-on-failure
       - run: python3 -m unittest discover -s tests -v && python3 -m compileall -q miniccl
+      - run: python3 tools/summarize.py --check && bash -n tools/profile.sh
   cuda-compile:
     runs-on: ubuntu-latest
     timeout-minutes: 20

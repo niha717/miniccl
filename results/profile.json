@@ -1,0 +1,11 @@
+{
+  "scope": "single GPU, eager dispatch, torch.profiler CUDA activities",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "logical_ranks": 4,
+  "elements_per_rank": 1186816,
+  "ring_step_kernels": {
+    "rank": 24,
+    "round": 6
+  }
+}

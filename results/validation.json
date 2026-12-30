@@ -1,0 +1,46 @@
+{
+  "scope": "single GPU, no interconnect",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "seed": 717,
+  "exact_checks": 180,
+  "training": {
+    "model": "4-layer Transformer encoder, synthetic token classification",
+    "parameters": 1186816,
+    "steps": 5,
+    "logical_ranks": 4,
+    "local_batch": 2,
+    "sequence": 64,
+    "sgd_lr": 0.01,
+    "global_rtol": 0.0001,
+    "global_atol": 1e-06,
+    "errors": [
+      {
+        "vs_local_mean_max_abs": 1.862645149230957e-09,
+        "vs_global_grad_max_abs": 6.51925802230835e-09,
+        "vs_global_params_max_abs": 7.450580596923828e-09
+      },
+      {
+        "vs_local_mean_max_abs": 1.862645149230957e-09,
+        "vs_global_grad_max_abs": 7.916241884231567e-09,
+        "vs_global_params_max_abs": 7.450580596923828e-09
+      },
+      {
+        "vs_local_mean_max_abs": 1.3969838619232178e-09,
+        "vs_global_grad_max_abs": 5.3551048040390015e-09,
+        "vs_global_params_max_abs": 7.450580596923828e-09
+      },
+      {
+        "vs_local_mean_max_abs": 1.862645149230957e-09,
+        "vs_global_grad_max_abs": 6.752088665962219e-09,
+        "vs_global_params_max_abs": 7.450580596923828e-09
+      },
+      {
+        "vs_local_mean_max_abs": 1.862645149230957e-09,
+        "vs_global_grad_max_abs": 6.05359673500061e-09,
+        "vs_global_params_max_abs": 7.450580596923828e-09
+      }
+    ]
+  }
+}

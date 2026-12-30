@@ -1,0 +1,32 @@
+{
+  "scope": "one DDP process, one GPU, scaled synthetic peer gradients",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "steps_per_mode": 3,
+  "checks": [
+    {
+      "side_stream": false,
+      "last_bucket_bytes": [
+        1057280,
+        1056768,
+        1057280,
+        1313792,
+        262144
+      ],
+      "gradient_max_abs": 2.2351741790771484e-08,
+      "parameter_max_abs": 1.1920928955078125e-07
+    },
+    {
+      "side_stream": true,
+      "last_bucket_bytes": [
+        1057280,
+        1056768,
+        1057280,
+        1313792,
+        262144
+      ],
+      "gradient_max_abs": 2.2351741790771484e-08,
+      "parameter_max_abs": 1.1920928955078125e-07
+    }
+  ]
+}
