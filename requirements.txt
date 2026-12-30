@@ -1,0 +1,3 @@
+# For single-device CUDA simulation with a CUDA 12 PyTorch build.
+# Install the matching CUDA-enabled PyTorch wheel before using this file.
+cuda-bindings>=12.9,<13
